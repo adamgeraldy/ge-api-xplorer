@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gemini Enterprise — API Explorer</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <div>
+    <h1>Gemini Enterprise <span>API Explorer</span></h1>
+    <p class="sub">Discovery Engine REST API — whitelabel toolkit</p>
+  </div>
+  <a class="header-btn" href="llms.html" target="_blank" rel="noopener">LLM docs ↗</a>
+</header>
+
+<section id="config">
+  <h2>Configuration</h2>
+  <div class="config-grid">
+    <label>Project number<input id="cfg-project" placeholder="e.g. 123456789012" /></label>
+    <label>Region<input id="cfg-region" value="global" placeholder="global" /></label>
+    <label>Collection<input id="cfg-collection" value="default_collection" /></label>
+    <label>Engine<input id="cfg-engine" placeholder="your-engine-id" /></label>
+    <label>Assistant<input id="cfg-assistant" value="default_assistant" /></label>
+    <label>API version
+      <select id="cfg-version">
+        <option value="v1alpha" selected>v1alpha</option>
+        <option value="v1beta">v1beta</option>
+        <option value="v1">v1</option>
+      </select>
+    </label>
+  </div>
+</section>
+
+<main>
+  <nav id="api-list"></nav>
+
+  <section id="workbench">
+    <div id="api-detail" class="hidden">
+      <h2 id="api-title"></h2>
+      <p id="api-desc"></p>
+      <p id="api-doc-link" class="hidden"></p>
+      <div id="api-params"></div>
+      <div id="api-body-wrap" class="hidden">
+        <h3>Request body</h3>
+        <textarea id="api-body" rows="12" spellcheck="false"></textarea>
+      </div>
+      <button id="btn-send">Send request</button>
+    </div>
+    <div id="placeholder">Select an API on the left to get started.</div>
+
+    <div id="results" class="hidden">
+      <h3>Endpoint</h3>
+      <pre id="res-endpoint" class="code"></pre>
+      <h3>Request parameters</h3>
+      <pre id="res-params" class="code"></pre>
+      <h3>Request body</h3>
+      <pre id="res-body" class="code"></pre>
+      <h3>Response <span id="res-status"></span></h3>
+      <pre id="res-json" class="code response"></pre>
+      <h3>cURL <button id="btn-copy-curl">Copy</button></h3>
+      <pre id="res-curl" class="code"></pre>
+    </div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
